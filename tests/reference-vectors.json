@@ -1,0 +1,437 @@
+[
+ {
+  "name": "rule of three: 125 mg of 500 mg/5 mL",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "500",
+   "aUnit": "mg",
+   "b": "5",
+   "bUnit": "mL",
+   "c": "125",
+   "cUnit": "mg",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "1.25",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "rule of three: 250 mg of 1 g/10 mL",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "1",
+   "aUnit": "g",
+   "b": "10",
+   "bUnit": "mL",
+   "c": "250",
+   "cUnit": "mg",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "2.5",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "rule of three: 75 mcg of 0.1 mg/2 mL",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "0.1",
+   "aUnit": "mg",
+   "b": "2",
+   "bUnit": "mL",
+   "c": "75",
+   "cUnit": "mcg",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "1.5",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "rule of three: IU",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "5000",
+   "aUnit": "IU",
+   "b": "1",
+   "bUnit": "mL",
+   "c": "3500",
+   "cUnit": "IU",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "0.7",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "rule of three: quantity from volume",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "2",
+   "aUnit": "mL",
+   "b": "80",
+   "bUnit": "mg",
+   "c": "1.5",
+   "cUnit": "mL",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "60",
+   "unit": "mg"
+  }
+ },
+ {
+  "name": "rule of three: time",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "60",
+   "aUnit": "min",
+   "b": "500",
+   "bUnit": "mL",
+   "c": "1.5",
+   "cUnit": "h",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "750",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "rule of three: recurring",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "3",
+   "aUnit": "mg",
+   "b": "2",
+   "bUnit": "mL",
+   "c": "1",
+   "cUnit": "mg",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "0.666666666667",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "rule of three: small",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "1000",
+   "aUnit": "mg",
+   "b": "10",
+   "bUnit": "mL",
+   "c": "1",
+   "cUnit": "mg",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "0.01",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "rule of three: large",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "2",
+   "aUnit": "mg",
+   "b": "3000000",
+   "bUnit": "mcL",
+   "c": "5",
+   "cUnit": "mg",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "7500000",
+   "unit": "mcL"
+  }
+ },
+ {
+  "name": "rule of three: comma input",
+  "id": "ruleOfThree",
+  "values": {
+   "a": "2,5",
+   "aUnit": "mg",
+   "b": "1",
+   "bUnit": "mL",
+   "c": "7,5",
+   "cUnit": "mg",
+   "confirm": "yes"
+  },
+  "expected": {
+   "value": "3",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "dose 125/500×5",
+  "id": "dose",
+  "values": {
+   "prescribed": "125",
+   "available": "500",
+   "availableVolume": "5"
+  },
+  "expected": {
+   "value": "1.25",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "dose g to mg",
+  "id": "dose",
+  "values": {
+   "prescribed": "0.75",
+   "prescribedUnit": "g",
+   "available": "1000",
+   "availableVolume": "4"
+  },
+  "expected": {
+   "value": "3",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "volume 300 mg at 40 mg/mL",
+  "id": "volume",
+  "values": {
+   "quantity": "300",
+   "concentration": "40"
+  },
+  "expected": {
+   "value": "7.5",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "concentration 1 g in 250 mL",
+  "id": "concentration",
+  "values": {
+   "quantity": "1",
+   "quantityUnit": "g",
+   "totalVolume": "250"
+  },
+  "expected": {
+   "value": "4",
+   "unit": "mg/mL"
+  }
+ },
+ {
+  "name": "concentration mcg/mL",
+  "id": "concentration",
+  "values": {
+   "quantity": "4",
+   "totalVolume": "50",
+   "outMass": "mcg/mL"
+  },
+  "expected": {
+   "value": "80",
+   "unit": "mcg/mL"
+  }
+ },
+ {
+  "name": "dilution V1",
+  "id": "dilution",
+  "values": {
+   "unknown": "v1",
+   "c1": "10",
+   "c2": "2",
+   "v2": "50"
+  },
+  "expected": {
+   "value": "10",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "dilution C2",
+  "id": "dilution",
+  "values": {
+   "unknown": "c2",
+   "c1": "50",
+   "v1": "2",
+   "v2": "20"
+  },
+  "expected": {
+   "value": "5",
+   "unit": "mg/mL"
+  }
+ },
+ {
+  "name": "dilution V2",
+  "id": "dilution",
+  "values": {
+   "unknown": "v2",
+   "c1": "8",
+   "v1": "5",
+   "c2": "1"
+  },
+  "expected": {
+   "value": "40",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "dilution C1",
+  "id": "dilution",
+  "values": {
+   "unknown": "c1",
+   "v1": "3",
+   "c2": "4",
+   "v2": "30"
+  },
+  "expected": {
+   "value": "40",
+   "unit": "mg/mL"
+  }
+ },
+ {
+  "name": "reconstitution final volume",
+  "id": "reconstitution",
+  "values": {
+   "vialQuantity": "1",
+   "solventVolume": "3.6",
+   "finalVolume": "4",
+   "targetQuantity": "600"
+  },
+  "expected": {
+   "value": "2.4",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "reconstitution given concentration",
+  "id": "reconstitution",
+  "values": {
+   "vialQuantity": "500",
+   "vialQuantityUnit": "mg",
+   "solventVolume": "4.8",
+   "finalConcentration": "100",
+   "targetQuantity": "150"
+  },
+  "expected": {
+   "value": "1.5",
+   "unit": "mL"
+  }
+ },
+ {
+  "name": "flow 1000 mL over 8 h",
+  "id": "flowRate",
+  "values": {
+   "totalVolume": "1000",
+   "time": "8"
+  },
+  "expected": {
+   "value": "125",
+   "unit": "mL/h"
+  }
+ },
+ {
+  "name": "flow 100 mL over 30 min",
+  "id": "flowRate",
+  "values": {
+   "totalVolume": "100",
+   "time": "30",
+   "timeUnit": "min"
+  },
+  "expected": {
+   "value": "200",
+   "unit": "mL/h"
+  }
+ },
+ {
+  "name": "drops 500 mL 4 h factor 20",
+  "id": "drops",
+  "values": {
+   "totalVolume": "500",
+   "time": "4",
+   "dropFactor": "20"
+  },
+  "expected": {
+   "value": "41.666666666667",
+   "unit": "drops/min"
+  }
+ },
+ {
+  "name": "drops 100 mL 60 min factor 60",
+  "id": "drops",
+  "values": {
+   "totalVolume": "100",
+   "time": "60",
+   "timeUnit": "min",
+   "dropFactor": "60"
+  },
+  "expected": {
+   "value": "100",
+   "unit": "drops/min"
+  }
+ },
+ {
+  "name": "duration 750 mL at 100",
+  "id": "duration",
+  "values": {
+   "totalVolume": "750",
+   "rate": "100"
+  },
+  "expected": {
+   "value": "7.5",
+   "unit": "h"
+  }
+ },
+ {
+  "name": "weight 15 mg/kg × 22 kg",
+  "id": "weight",
+  "values": {
+   "dosePerKg": "15",
+   "patientWeight": "22"
+  },
+  "expected": {
+   "value": "330",
+   "unit": "mg"
+  }
+ },
+ {
+  "name": "weight mcg/kg",
+  "id": "weight",
+  "values": {
+   "dosePerKg": "5",
+   "dosePerKgUnit": "mcg/kg",
+   "patientWeight": "70"
+  },
+  "expected": {
+   "value": "0.35",
+   "unit": "mg"
+  }
+ },
+ {
+  "name": "convert 2.5 g",
+  "id": "conversion",
+  "values": {
+   "value": "2.5",
+   "valueUnit": "g",
+   "target": "mg"
+  },
+  "expected": {
+   "value": "2500",
+   "unit": "mg"
+  }
+ },
+ {
+  "name": "convert 90 min",
+  "id": "conversion",
+  "values": {
+   "value": "90",
+   "valueUnit": "min",
+   "target": "h"
+  },
+  "expected": {
+   "value": "1.5",
+   "unit": "h"
+  }
+ }
+]
