@@ -71,16 +71,42 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
 
-      - name: Verify APK
+      - name: Sign APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          ls -lh android/app/build/outputs/apk/release/
-          test -f android/app/build/outputs/apk/release/app-release-unsigned.apk
+          set -euo pipefail
 
-      - name: Upload APK
+          KEYSTORE_PATH="$RUNNER_TEMP/doselab-release.jks"
+          APK_SIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          UNSIGNED_APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          SIGNED_APK="android/app/build/outputs/apk/release/DoseLab-signed.apk"
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+
+          test -f "$UNSIGNED_APK"
+          test -f "$APK_SIGNER"
+
+          "$APK_SIGNER" sign \
+            --ks "$KEYSTORE_PATH" \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --out "$SIGNED_APK" \
+            "$UNSIGNED_APK"
+
+          "$APK_SIGNER" verify --verbose --print-certs "$SIGNED_APK"
+
+          ls -lh "$SIGNED_APK"
+
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: DoseLab-unsigned-APK
-          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          name: DoseLab-Android-Signed-APK
+          path: android/app/build/outputs/apk/release/DoseLab-signed.apk
           if-no-files-found: error
           retention-days: 14
-
