@@ -1,4 +1,28 @@
 # Testing
-- `npm test`: 70 tests (30 hand-worked reference vectors, 10 of them for Rule of Three; validation; 4 fast-check invariants; translation and formula-sheet coverage; exercise answer keys).
-- `npm run typecheck`
-- `npm run e2e`: 11 Chromium checks at phone width (language switching keeps inputs and result, RTL, no horizontal overflow, every calculator, practice, assessment, persistence, offline, deletion, no console errors).
+
+## Commands
+
+```bash
+npm run typecheck
+npm test
+npm run build
+npm run e2e
+```
+
+`npm run e2e` needs a build and Playwright: `npm install -D playwright && npx playwright install chromium`.
+
+## Unit tests (77, in `tests/`)
+
+| File | Covers |
+|---|---|
+| `engine.test.ts` | 30 hand-worked reference vectors (10 for Rule of Three), validation, warnings, precision, 4 property-based invariants (`fast-check`) |
+| `localization.test.ts` | Matching keys and placeholders, untranslated text, unit labels, formula sheets, paths, exercises |
+| `bidi.test.ts` | Left-to-right isolation of quantities and expressions in Arabic text |
+
+## Browser checks (11, in `e2e/run.mjs`, phone width)
+
+French default; language switching keeps inputs and result; translated validation; every calculator; formula sheets; practice feedback; assessment score; persistence; offline use; history deletion; no console errors.
+
+## Not covered yet
+
+Real Android and iPhone devices, screen readers, a WCAG 2.2 AA audit and review by a nursing instructor.
