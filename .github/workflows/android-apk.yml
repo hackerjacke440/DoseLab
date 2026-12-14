@@ -45,9 +45,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Capacitor
-        run: npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8
-
       - name: Configure Capacitor
         run: |
           cat > capacitor.config.ts <<'EOF'
