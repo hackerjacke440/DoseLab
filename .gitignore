@@ -2,6 +2,7 @@ node_modules
 dist
 dist-single
 .env*
+
 # Android release signing keys
 *.jks
 *.keystore
