@@ -8,7 +8,9 @@
 
 A trilingual, offline-capable learning app for nursing and healthcare students.
 
-![Version](https://img.shields.io/badge/version-3.0.0-0b5f66)
+[**▶ Try the live demo**](https://hackerjacke440.github.io/DoseLab/) · [Release notes](docs/release-notes.md) · [Contribute](CONTRIBUTING.md)
+
+![Version](https://img.shields.io/badge/version-3.1.0-0b5f66)
 ![Languages](https://img.shields.io/badge/languages-FR%20%7C%20EN%20%7C%20AR-0b5f66)
 ![PWA](https://img.shields.io/badge/PWA-offline%20ready-0b5f66)
 ![Use](https://img.shields.io/badge/use-educational%20only-b45309)
@@ -30,6 +32,11 @@ A trilingual, offline-capable learning app for nursing and healthcare students.
     <td align="center">العربية · RTL</td>
   </tr>
 </table>
+
+<div align="center">
+  <img src="docs/demo.gif" alt="A Rule of Three calculation in DoseLab, then the same result in French and Arabic" width="280" />
+  <br /><sub>One calculation, shown with its full working, then switched to French and Arabic (right to left).</sub>
+</div>
 
 ## Why DoseLab
 
@@ -137,6 +144,15 @@ Full list in [TODO.md](TODO.md).
 ## Documentation
 
 [Architecture](docs/architecture.md) · [Formulas](docs/formulas.md) · [Safety and privacy](docs/safety-privacy.md) · [Localization](docs/localization.md) · [Testing](docs/testing.md) · [Release notes](docs/release-notes.md) · [Contributing](CONTRIBUTING.md)
+
+## Feedback and contributions
+
+DoseLab is built for students and educators, so real feedback matters most. You can:
+
+- **Report a wrong formula, unclear step or translation problem** by opening an [issue](https://github.com/hackerjacke440/DoseLab/issues).
+- **Suggest an exercise or a specialty note** (nursing instructors and students especially welcome).
+- **Review Arabic, French or English wording**, which is the top item on the roadmap.
+- **Send a pull request.** Start with [CONTRIBUTING.md](CONTRIBUTING.md), and if DoseLab helps you, a ⭐ helps others find it.
 
 ## Author
 
